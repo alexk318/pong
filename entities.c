@@ -1,46 +1,29 @@
 #include "entities.h"
 #include <stdlib.h>
 
+#define p (player->conf)
+
 
 struct Player {
-    int x;
-    int y;
-    int width;
-    int height;
-    Color color;
-
-    KeyboardKey upKey;
-    KeyboardKey downKey;
-
-    int upSpeed;
-    int downSpeed;
+    PlayerConfig conf;
 };
 
 Player* playerCreate(const PlayerConfig conf) {
-    Player* player    = malloc(sizeof(Player));
-    player->x         = conf.x;
-    player->y         = conf.y;
-    player->width     = conf.width;
-    player->height    = conf.height;
-    player->color     = conf.color;
-    player->upKey     = conf.upKey;
-    player->downKey   = conf.downKey;
-    player->upSpeed   = conf.upSpeed;
-    player->downSpeed = conf.downSpeed;
+    Player* player = malloc(sizeof(Player));
+    player->conf   = conf;
 
     return player;
 }
 
 void playerInitControls(Player* player) {
-    if (IsKeyDown(player->upKey)) {
-        player->y -= player->upSpeed;
+    if (IsKeyDown(p.upKey)) {
+        p.y -= p.upSpeed;
     }
-    else if (IsKeyDown(player->downKey)) { 
-        player->y += player->downSpeed;
+    else if (IsKeyDown(p.downKey)) { 
+        p.y += p.downSpeed;
     }
 }
 
 void playerDraw(const Player* player) {
-    DrawRectangle(player->x, player->y, 
-        player->width, player->height, player->color);
+    DrawRectangle(p.x, p.y, p.width, p.height, p.color);
 }
