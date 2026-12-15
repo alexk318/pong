@@ -30,7 +30,7 @@ PlayerConfig rPlayerConfig = {
     .height = 120,
     .color  = WHITE,
 
-    .upKey = KEY_UP,
+    .upKey   = KEY_UP,
     .downKey = KEY_DOWN,
 
     .upSpeed   = 10,

@@ -32,10 +32,15 @@ Player* playerCreate(const PlayerConfig conf) {
 }
 
 void playerInitControls(Player* player) {
-    if      (IsKeyDown(player->upKey))   player->y -= player->upSpeed;
-    else if (IsKeyDown(player->downKey)) player->y += player->downSpeed;
+    if (IsKeyDown(player->upKey)) {
+        player->y -= player->upSpeed;
+    }
+    else if (IsKeyDown(player->downKey)) { 
+        player->y += player->downSpeed;
+    }
 }
 
 void playerDraw(const Player* player) {
-    DrawRectangle(player->x, player->y, player->width, player->height, player->color);
+    DrawRectangle(player->x, player->y, 
+        player->width, player->height, player->color);
 }
