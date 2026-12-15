@@ -1,20 +1,31 @@
-#include "raylib.h"
+// #include "raylib.h"
+#include "config.h"
+#include "entities.h"
+
 
 int main() {
-    const int screenWidth = 800;
-    const int screenHeight = 450;
-  
-    InitWindow(screenWidth, screenHeight, "raylib basic window");
+    InitWindow(W, H, title);
     SetTargetFPS(60);
   
+    Player* lPlayer = playerCreate(lx, ly, lWidth, lHeight, lColor);
+    Player* rPlayer = playerCreate(rx, ry, rWidth, rHeight, rColor);
+
     while (!WindowShouldClose()) {
+        
+        playerControls(lPlayer);
+        playerControls(rPlayer);
+
         BeginDrawing();
-        ClearBackground(RAYWHITE);
-        DrawText("Welcome to raylib!", 200, 200, 40, DARKGRAY);
+            ClearBackground(BLACK);
+
+            playerDraw(lPlayer);
+            playerDraw(rPlayer);
         EndDrawing();
+
     }
   
     CloseWindow();
     
     return 0;
+
 }

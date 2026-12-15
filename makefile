@@ -1,7 +1,15 @@
-.PHONY: clear
+.PHONY: all clear
 
-pong: main.c
-	@gcc -o pong.exe main.c -Iinclude -Llib -lraylib -lgdi32 -lwinmm
+.DELETE_ON_ERROR: *.o
+
+all: pong.exe
+
+pong.exe: config.o entities.o main.o
+	@gcc -o pong.exe main.o config.o entities.o -Iinclude -Llib -lraylib -lgdi32 -lwinmm || (rm -f *.o && exit 1) 
+	@rm -f *.o
+
+%.o: %.c
+	@gcc -c $< -o $@ -Iinclude
 
 clear:
-	@rm -f pong.exe
+	@rm -f *.o *.exe
