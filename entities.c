@@ -8,24 +8,34 @@ struct Player {
     int width;
     int height;
     Color color;
+
+    KeyboardKey upKey;
+    KeyboardKey downKey;
+
+    int upSpeed;
+    int downSpeed;
 };
 
-Player* playerCreate(int x, int y, int width, int height, Color color) {
-    Player* player = malloc(sizeof(Player));
-    player->x = x;
-    player->y = y;
-    player->width = width;
-    player->height = height;
-    player->color = color;
+Player* playerCreate(const PlayerConfig conf) {
+    Player* player    = malloc(sizeof(Player));
+    player->x         = conf.x;
+    player->y         = conf.y;
+    player->width     = conf.width;
+    player->height    = conf.height;
+    player->color     = conf.color;
+    player->upKey     = conf.upKey;
+    player->downKey   = conf.downKey;
+    player->upSpeed   = conf.upSpeed;
+    player->downSpeed = conf.downSpeed;
 
     return player;
 }
 
-void playerControls(Player* player) {
-    if (IsKeyDown(KEY_W))      player->y -= 10;
-    else if (IsKeyDown(KEY_S)) player->y += 10;
+void playerInitControls(Player* player) {
+    if      (IsKeyDown(player->upKey))   player->y -= player->upSpeed;
+    else if (IsKeyDown(player->downKey)) player->y += player->downSpeed;
 }
 
-void playerDraw(Player* player) {
+void playerDraw(const Player* player) {
     DrawRectangle(player->x, player->y, player->width, player->height, player->color);
 }

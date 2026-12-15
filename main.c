@@ -1,4 +1,3 @@
-// #include "raylib.h"
 #include "config.h"
 #include "entities.h"
 
@@ -7,16 +6,16 @@ int main() {
     InitWindow(W, H, title);
     SetTargetFPS(60);
   
-    Player* lPlayer = playerCreate(lx, ly, lWidth, lHeight, lColor);
-    Player* rPlayer = playerCreate(rx, ry, rWidth, rHeight, rColor);
+    Player* lPlayer = playerCreate(lPlayerConfig);
+    Player* rPlayer = playerCreate(rPlayerConfig);
 
     while (!WindowShouldClose()) {
         
-        playerControls(lPlayer);
-        playerControls(rPlayer);
+        playerInitControls(lPlayer);
+        playerInitControls(rPlayer);
 
         BeginDrawing();
-            ClearBackground(BLACK);
+            ClearBackground(bgColor);
 
             playerDraw(lPlayer);
             playerDraw(rPlayer);
