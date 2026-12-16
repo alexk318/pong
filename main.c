@@ -1,28 +1,26 @@
 #include "config.h"
 #include "entities.h"
+#include <stdlib.h>
 
 
 int main() {
     InitWindow(W, H, title);
     SetTargetFPS(60);
-  
-    Player* lPlayer = playerCreate(lPlayerConfig);
-    Player* rPlayer = playerCreate(rPlayerConfig);
+
+    Players* players = playersCreate(lPlayerConfig, rPlayerConfig);
 
     while (!WindowShouldClose()) {
         
-        playerInitControls(lPlayer);
-        playerInitControls(rPlayer);
+        playersControls(players);
 
         BeginDrawing();
             ClearBackground(bgColor);
-
-            playerDraw(lPlayer);
-            playerDraw(rPlayer);
+            playersDraw(players);
         EndDrawing();
-
     }
   
+    free(players);
+
     CloseWindow();
     
     return 0;

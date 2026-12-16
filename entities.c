@@ -1,29 +1,40 @@
 #include "entities.h"
 #include <stdlib.h>
 
-#define p (player->conf)
+#define lp (players->l)
+#define rp (players->r)
 
 
-struct Player {
-    PlayerConfig conf;
+struct Players {
+    PlayerConfig l;
+    PlayerConfig r;
 };
 
-Player* playerCreate(const PlayerConfig conf) {
-    Player* player = malloc(sizeof(Player));
-    player->conf   = conf;
+Players* playersCreate(const PlayerConfig lconf, 
+    const PlayerConfig rconf) {
+    Players* players = malloc(sizeof(Players));
+    lp = lconf;
+    rp = rconf;
 
-    return player;
+    return players;
 }
 
-void playerInitControls(Player* player) {
-    if (IsKeyDown(p.upKey)) {
-        p.y -= p.upSpeed;
+void playersControls(Players* players) {
+    if (IsKeyDown(lp.upKey)) {
+        lp.y -= lp.upSpeed;
     }
-    else if (IsKeyDown(p.downKey)) { 
-        p.y += p.downSpeed;
+    else if (IsKeyDown(lp.downKey)) { 
+        lp.y += lp.downSpeed;
+    }
+    if (IsKeyDown(rp.upKey)) {
+        rp.y -= rp.upSpeed;
+    }
+    else if (IsKeyDown(rp.downKey)) { 
+        rp.y += rp.downSpeed;
     }
 }
 
-void playerDraw(const Player* player) {
-    DrawRectangle(p.x, p.y, p.width, p.height, p.color);
+void playersDraw(const Players* players) {
+    DrawRectangle(lp.x, lp.y, lp.width, lp.height, lp.color);
+    DrawRectangle(rp.x, rp.y, rp.width, rp.height, rp.color);
 }
