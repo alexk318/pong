@@ -12,21 +12,31 @@ extern const int H;
 extern const Color bgColor;
 
 
-typedef struct {
-    int   x;
-    int   y;
-    int   width;
-    int   height;
-    Color color;
+extern int         lx;
+extern int         ly;
+extern int         lwidth;
+extern int         lheight;
+extern Color       lcolor;
+extern KeyboardKey lupKey;
+extern KeyboardKey ldownKey;
+extern int         lupSpeed;
+extern int         ldownSpeed;
 
-    KeyboardKey upKey;
-    KeyboardKey downKey;
+extern int         rx;
+extern int         ry;
+extern int         rwidth;
+extern int         rheight;
+extern Color       rcolor;
+extern KeyboardKey rupKey;
+extern KeyboardKey rdownKey;
+extern int         rupSpeed;
+extern int         rdownSpeed;
 
-    int upSpeed;
-    int downSpeed;
-} PlayerConfig;
 
-extern PlayerConfig lPlayerConfig;
-extern PlayerConfig rPlayerConfig;
+extern int   bx;
+extern int   by;
+extern int   bwidth;
+extern int   bheight;
+extern Color bcolor;
 
 #endif // CONFIG_H

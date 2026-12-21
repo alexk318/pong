@@ -5,14 +5,18 @@
 #include "config.h"
 
 
-typedef struct Players Players;
+typedef struct Player Player;
 
-Players* playersCreate(const PlayerConfig lconf, 
-    const PlayerConfig rconf);
-void playersControls(Players* players);
-void playersDraw(const Players* players);
+Player* playerCreate(int x, int y, int width, 
+    int height, Color color, KeyboardKey upKey, KeyboardKey downKey, 
+    int upSpeed, int downSpeed);
+void playerControls(Player* player);
+void playerDraw(const Player* player);
 
 
-// typedef struct Ball Ball;
+typedef struct Ball Ball;
+
+Ball* ballCreate();
+void ballDraw(const Ball* ball);
 
 #endif // ENTITIES_H
