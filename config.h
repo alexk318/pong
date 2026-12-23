@@ -38,5 +38,7 @@ extern int   by;
 extern int   bwidth;
 extern int   bheight;
 extern Color bcolor;
+extern int   bxSpeed;
+extern int   bySpeed;
 
 #endif // CONFIG_H

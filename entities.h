@@ -10,13 +10,15 @@ typedef struct Player Player;
 Player* playerCreate(int x, int y, int width, 
     int height, Color color, KeyboardKey upKey, KeyboardKey downKey, 
     int upSpeed, int downSpeed);
-void playerControls(Player* player);
+void playerMove(Player* player);
 void playerDraw(const Player* player);
 
 
 typedef struct Ball Ball;
 
-Ball* ballCreate();
+Ball* ballCreate(int x, int y, int width, 
+    int height, Color color, int xSpeed, int ySpeed);
+void ballMove(Ball* ball);
 void ballDraw(const Ball* ball);
 
 #endif // ENTITIES_H

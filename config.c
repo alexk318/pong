@@ -35,4 +35,5 @@ int   by      = 280;
 int   bwidth  = 20;
 int   bheight = 20;
 Color bcolor  = WHITE;
-
+int   bxSpeed = 1;
+int   bySpeed = 1;

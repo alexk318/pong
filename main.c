@@ -13,15 +13,21 @@ int main() {
     Player* rplayer = playerCreate(rx, ry, rwidth, rheight,
         rcolor, rupKey, rdownKey, rupSpeed, rdownSpeed);
 
-    Ball* ball = ballCreate();
+    Ball* ball = ballCreate(bx, by, bwidth, bheight,
+        bcolor, 5, 0);
 
     Player* players[2] = {lplayer, rplayer};
-    Ball*   balls[1]   = {ball};
+
+    int ballsCount = 1;
+    Ball*   balls[10]  = {ball};
 
     while (!WindowShouldClose()) {
         
         for (int i = 0; i < 2; ++i) {
-            playerControls(players[i]);
+            playerMove(players[i]);
+        }
+        for (int i = 0; i < ballsCount; ++i) {
+            ballMove(balls[i]);
         }
 
         BeginDrawing();
@@ -30,15 +36,18 @@ int main() {
             for (int i = 0; i < 2; ++i) {
                 playerDraw(players[i]);
             }
-            for (int i = 0; i < 1; ++i) {
+            for (int i = 0; i < ballsCount; ++i) {
                 ballDraw(balls[i]);
             }
         EndDrawing();
     }
   
-    free(lplayer);
-    free(rplayer);
-    free(ball);
+    for (int i = 0; i < 2; ++i) {
+        free(players[i]);
+    }
+    for (int i = 0; i < ballsCount; ++i) {
+        free(balls[i]);
+    }
 
     CloseWindow();
     

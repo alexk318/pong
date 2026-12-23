@@ -35,7 +35,7 @@ Player* playerCreate(int x, int y, int width,
 }
 
 
-void playerControls(Player* player) {
+void playerMove(Player* player) {
     if (IsKeyDown(player->upKey)) {
         player->y -= player->upSpeed;
     }
@@ -58,17 +58,27 @@ struct Ball {
     int   width;
     int   height;
     Color color;
+    int xSpeed;
+    int ySpeed;
 };
 
-Ball* ballCreate() {
+Ball* ballCreate(int x, int y, int width, 
+    int height, Color color, int xSpeed, int ySpeed) {
     Ball* ball = malloc(sizeof(Ball));
-    ball->x = bx;
-    ball->y = by;
-    ball->width = bwidth;
-    ball->height = bheight;
-    ball->color = bcolor;
+    ball->x = x;
+    ball->y = y;
+    ball->width = width;
+    ball->height = height;
+    ball->color = color;
+    ball->xSpeed = xSpeed;
+    ball->ySpeed = ySpeed;
 
     return ball;
+}
+
+void ballMove(Ball* ball) {
+    ball->x += ball->xSpeed; 
+    ball->y += ball->ySpeed;
 }
 
 void ballDraw(const Ball* ball) {
