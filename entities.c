@@ -3,23 +3,23 @@
 
 
 struct Player {
-    int   x;
-    int   y;
-    int   width;
-    int   height;
+    float x;
+    float y;
+    float width;
+    float height;
     Color color;
 
     KeyboardKey upKey;
     KeyboardKey downKey;
 
-    int upSpeed;
-    int downSpeed;
+    float upSpeed;
+    float downSpeed;
 };
 
 
-Player* playerCreate(int x, int y, int width, 
-    int height, Color color, KeyboardKey upKey, KeyboardKey downKey, 
-    int upSpeed, int downSpeed) {
+Player* playerCreate(float x, float y, float width, 
+    float height, Color color, KeyboardKey upKey, KeyboardKey downKey, 
+    float upSpeed, float downSpeed) {
     Player* player = malloc(sizeof(Player));
     player->x = x;
     player->y = y;
@@ -53,17 +53,17 @@ void playerDraw(const Player* player) {
 
 
 struct Ball {
-    int   x;
-    int   y;
-    int   width;
-    int   height;
+    float x;
+    float y;
+    float width;
+    float height;
     Color color;
-    int xSpeed;
-    int ySpeed;
+    float xSpeed;
+    float ySpeed;
 };
 
-Ball* ballCreate(int x, int y, int width, 
-    int height, Color color, int xSpeed, int ySpeed) {
+Ball* ballCreate(float x, float y, float width, 
+    float height, Color color, float xSpeed, float ySpeed) {
     Ball* ball = malloc(sizeof(Ball));
     ball->x = x;
     ball->y = y;
@@ -80,6 +80,21 @@ void ballMove(Ball* ball) {
     ball->x += ball->xSpeed; 
     ball->y += ball->ySpeed;
 }
+
+// void is_ballPlayerCollide(Ball* ball, const Player* player) {
+//     // if ( (ball->x >= player->x) && (ball->y < player->y && ball->y > (player->y)+player->height) ) {
+//     //     ball->xSpeed = 0;
+//     //     ball->ySpeed = 0;
+//     // }
+
+//     Rectangle ballRect = Rectangle(ball->x, ball->y, ball->width, ball->height);
+//     Rectangle playerRect = Rectange(player->x, player->y, player->width, player->height);
+
+//     if (CheckCollisionRecs(ballRect, playerRect) {
+//         ball->xSpeed = 0;
+//         ball->ySpeed = 0;
+//     }
+// }
 
 void ballDraw(const Ball* ball) {
     DrawRectangle(ball->x, ball->y, ball->width, 

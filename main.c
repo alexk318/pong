@@ -14,7 +14,7 @@ int main() {
         rcolor, rupKey, rdownKey, rupSpeed, rdownSpeed);
 
     Ball* ball = ballCreate(bx, by, bwidth, bheight,
-        bcolor, 5, 0);
+        bcolor, bxSpeed, bySpeed);
 
     Player* players[2] = {lplayer, rplayer};
 
@@ -28,6 +28,7 @@ int main() {
         }
         for (int i = 0; i < ballsCount; ++i) {
             ballMove(balls[i]);
+            // is_ballPlayerCollide(balls[i], rplayer);
         }
 
         BeginDrawing();

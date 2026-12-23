@@ -7,18 +7,19 @@
 
 typedef struct Player Player;
 
-Player* playerCreate(int x, int y, int width, 
-    int height, Color color, KeyboardKey upKey, KeyboardKey downKey, 
-    int upSpeed, int downSpeed);
+Player* playerCreate(float x, float y, float width, 
+    float height, Color color, KeyboardKey upKey, KeyboardKey downKey, 
+    float upSpeed, float downSpeed);
 void playerMove(Player* player);
 void playerDraw(const Player* player);
 
 
 typedef struct Ball Ball;
 
-Ball* ballCreate(int x, int y, int width, 
-    int height, Color color, int xSpeed, int ySpeed);
+Ball* ballCreate(float x, float y, float width, 
+    float height, Color color, float xSpeed, float ySpeed);
 void ballMove(Ball* ball);
+// void is_ballPlayerCollide(Ball* ball, const Player* player);
 void ballDraw(const Ball* ball);
 
 #endif // ENTITIES_H

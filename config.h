@@ -12,33 +12,33 @@ extern const int H;
 extern const Color bgColor;
 
 
-extern int         lx;
-extern int         ly;
-extern int         lwidth;
-extern int         lheight;
+extern float         lx;
+extern float         ly;
+extern float         lwidth;
+extern float         lheight;
 extern Color       lcolor;
 extern KeyboardKey lupKey;
 extern KeyboardKey ldownKey;
-extern int         lupSpeed;
-extern int         ldownSpeed;
+extern float         lupSpeed;
+extern float         ldownSpeed;
 
-extern int         rx;
-extern int         ry;
-extern int         rwidth;
-extern int         rheight;
+extern float         rx;
+extern float         ry;
+extern float         rwidth;
+extern float         rheight;
 extern Color       rcolor;
 extern KeyboardKey rupKey;
 extern KeyboardKey rdownKey;
-extern int         rupSpeed;
-extern int         rdownSpeed;
+extern float         rupSpeed;
+extern float         rdownSpeed;
 
 
-extern int   bx;
-extern int   by;
-extern int   bwidth;
-extern int   bheight;
+extern float   bx;
+extern float   by;
+extern float   bwidth;
+extern float   bheight;
 extern Color bcolor;
-extern int   bxSpeed;
-extern int   bySpeed;
+extern float   bxSpeed;
+extern float   bySpeed;
 
 #endif // CONFIG_H
